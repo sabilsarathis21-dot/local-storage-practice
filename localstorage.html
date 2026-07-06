@@ -7,6 +7,46 @@
 </head>
 <body>
     <h1>hai</h1>
+
+    <body>
+      <!-- <h2>myHead</h2> -->
+
+    <form action="">
+
+
+    <input type="text" placeholder="enter your name" id="name"><br><br>
+    <input type="password" placeholder="enter your password" id="password"><br><br>
+
+    <button id="submit">submit</button>
+
+  
+
+    <script>
+        let name = document.getElementById('name');
+        let password = document.getElementById('password');
+        let submit = document.getElementById('submit');
+
+
+
+
+        // let myHead = document.getElementById('myHead');
+
+        
+
+        submit.addEventListener("click",(e) => {
+            e.preventDefault();
+
+            localStorage.setItem("user","name:"+name.value+"password:"+password.value);
+            
+
+            // myHead.innerText = localStorage.getItem("user")
+        })
+
+
+    </script>
+
+</form>
+
     
 </body>
 </html>
