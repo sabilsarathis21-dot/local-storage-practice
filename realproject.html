@@ -35,37 +35,68 @@
         const userDiv = document.getElementById("user");
 
 
+        function displayUsers(){
+            let userlist = localStorage.getItem("users");
+            let users = JSON.parse(userlist) || [];
+            userDiv.innerHTML="";
+            users.forEach((item ,index) => {
+                userDiv.innerHTML +=`
+                <div style="border: 1px solid black; padding: 10px;margin:10px;">
+                    <h3>${ item.name}</h3>
+                    <p>Email : ${item.email}</p>
+                    <p>password : ${item.password}</p>
+                    <button onClick="deleteUser(${index})">delete</button>
+                    </div>
+                    `;
+                
+            });
+        }
 
-        let  arrUser = [];
+        
+
+        // delete users individually
+
+        
+        function deleteUser(index){
+            let user = localStorage.getItem("users");
+            users = JSON.parse(user) || [];
+            users.splice(index,1);
+            localStorage.setItem("users",JSON.stringify(users));
+            displayUsers();
+
+
+        }
+
+        clearBtn.addEventListener('click',()=>{
+            localStorage.removeItem("users");
+            displayUsers();
+        });
+
+
+
+
 
 
         saveBtn.addEventListener("click", (e) => {
             e.preventDefault();
 
+
+            let arrUser=JSON.parse(localStorage.getItem('users')) || [];
+
             let user = {                          //user is object
                 name :nameInput.value,
                 email :emailInput.value,
-                password :passwordInput,
+                password :passwordInput.value,
             };
-
             arrUser.push(user);
-            localStorage.setItem('user',JSON.stringify(arrUser));
+            localStorage.setItem('users',JSON.stringify(arrUser));
             nameInput.value="";
             emailInput.value="";
             passwordInput.value="";
-
-        
-
-
-
-
-
-
-
-           
-            
-
+            displayUsers();
         });
+
+        displayUsers();
     </script>
 
 </body>
